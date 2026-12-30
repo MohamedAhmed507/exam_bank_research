@@ -17,7 +17,9 @@ header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--
 .top{max-width:692px;margin:auto}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
 h1{font-size:18px;margin:0}
-.by{font-size:13px;color:var(--mut);text-align:right}
+.by{display:table;white-space:nowrap;margin-top:4px;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.3px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff}
+.credit{margin-top:24px;padding:18px;border-radius:16px;text-align:center;direction:ltr;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff}
+.credit small{display:block;font-size:12px;opacity:.85;letter-spacing:1px}.credit b{display:block;font-size:21px;margin-top:4px}
 button,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
 select{width:100%;margin-top:8px}
 .stats{display:flex;gap:14px;margin-top:8px;font-size:14px;color:var(--mut);flex-wrap:wrap}
@@ -45,12 +47,14 @@ select{width:100%;margin-top:8px}
 #code{width:100%;min-height:64px;margin-top:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font:13px system-ui,sans-serif}
 #tools{scroll-margin-top:170px}
 #up{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;padding:0;font-size:20px;background:var(--acc);color:var(--onacc);border:0;z-index:3}
+header button{white-space:nowrap;padding:7px 9px;font-size:13px}header h1{font-size:17px}
+.wrap{padding-bottom:84px}
 .empty{text-align:center;color:var(--mut);margin-top:40px}
 </style>
 </head>
 <body>
 <header><div class="top">
-<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">Mohamed Ahmed Rasmy</div></div><div class="row"><button id="jump">⚙️ الأدوات</button><button id="theme"></button></div></div>
+<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">✦ Eng/ Mohamed Rasmy</div></div><div class="row"><button id="jump">⚙️ الأدوات</button><button id="theme"></button></div></div>
 <select id="sec" aria-label="القسم"></select>
 <div class="stats" id="stats"></div><div class="bar"><i id="bar"></i></div>
 </div></header>
@@ -73,6 +77,7 @@ select{width:100%;margin-top:8px}
 <button class="tool " id="reset"><span class="ic" aria-hidden="true">🗑️</span><span><b id="resetT">إعادة القسم من الأول</b><small>يمسح إجابات القسم المختار بس، ولازم تضغط مرتين</small></span></button>
 </section>
 </div>
+<footer class="credit"><small>DEVELOPED BY</small><b>Eng/ Mohamed Rasmy</b></footer>
 </div>
 <button id="up" aria-label="اطلع لأول الصفحة" hidden>↑</button>
 <script>
