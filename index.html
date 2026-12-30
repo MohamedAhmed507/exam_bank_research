@@ -37,24 +37,40 @@ select{width:100%;margin-top:8px}
 .x{margin-top:4px;color:var(--mut);font-size:14px}
 .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
 .why{margin-top:6px;font-size:13px;color:var(--mut);text-align:right;unicode-bidi:plaintext}
-.keep{margin-top:18px;font-size:13px;color:var(--mut)}.keep textarea{width:100%;min-height:80px;margin-top:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;direction:ltr;font:12px monospace}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px}
+.panel h3{margin:0 0 4px;font-size:16px}.panel p{margin:4px 0;font-size:13px;color:var(--mut)}
+.tool{display:flex;gap:12px;align-items:center;width:100%;text-align:right;margin-top:8px}
+.tool b{display:block;font-size:15px}.tool small{display:block;font-size:12px;color:var(--mut)}
+.ic{font-size:20px}.danger{border-color:var(--no)}.danger h3,.danger b{color:var(--no)}
+#code{width:100%;min-height:64px;margin-top:8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font:13px system-ui,sans-serif}
+#tools{scroll-margin-top:170px}
 .empty{text-align:center;color:var(--mut);margin-top:40px}
 </style>
 </head>
 <body>
 <header><div class="top">
-<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">Mohamed Ahmed Rasmy</div></div><button id="theme"></button></div>
+<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">Mohamed Ahmed Rasmy</div></div><div class="row"><button id="jump">⚙️ الأدوات</button><button id="theme"></button></div></div>
 <select id="sec" aria-label="القسم"></select>
 <div class="stats" id="stats"></div><div class="bar"><i id="bar"></i></div>
 </div></header>
 <div class="wrap">
 <main id="list"></main>
-<div class="acts"><button id="wrong"></button><button id="next">أول سؤال لم يُحل</button><button id="reset">إعادة القسم من الأول</button></div>
-<div class="keep">
-<p>تقدمك بيتحفظ تلقائي على المتصفح ده. افتح الرابط من Safari أو Chrome، مش من جوه واتساب ومش من التصفح الخفي. وللأمان انسخ كود التقدم واحتفظ بيه.</p>
-<div class="acts"><button id="exp">انسخ كود التقدم</button><button id="imp">استرجاع من كود</button></div>
-<textarea id="code" aria-label="كود التقدم" placeholder="الصق الكود هنا ثم اضغط استرجاع من كود"></textarea>
+<div id="tools">
+<section class="panel"><h3>المراجعة</h3>
+<button class="tool " id="wrong"><span class="ic" aria-hidden="true">❌</span><span><b id="wrongT">راجع الغلط فقط</b><small>يعرضلك الأسئلة اللي جاوبتها غلط في القسم المختار</small></span></button>
+<button class="tool " id="next"><span class="ic" aria-hidden="true">🎯</span><span><b id="nextT">أول سؤال لم يُحل</b><small>ينقلك لأول سؤال لسه مجاوبتوش</small></span></button>
+</section>
+<section class="panel"><h3>حفظ تقدمك</h3>
+<p>التقدم بيتحفظ لوحده على المتصفح ده. الكود نسخة احتياطية لو غيرت الموبايل أو التقدم اتمسح.</p>
+<button class="tool " id="exp"><span class="ic" aria-hidden="true">📋</span><span><b id="expT">انسخ كود التقدم</b><small>احفظه في ملاحظة أو ابعته لنفسك</small></span></button>
+<textarea id="code" aria-label="كود التقدم" placeholder="عندك كود قديم؟ الصقه هنا"></textarea>
+<button class="tool " id="imp"><span class="ic" aria-hidden="true">♻️</span><span><b id="impT">استرجاع من الكود</b><small>الصق الكود في المربع اللي فوق الأول</small></span></button>
 <p id="msg" aria-live="polite"></p>
+<p>افتح الرابط من Safari أو Chrome، مش من جوه واتساب ولا من التصفح الخفي.</p>
+</section>
+<section class="panel danger"><h3>مسح الإجابات</h3>
+<button class="tool " id="reset"><span class="ic" aria-hidden="true">🗑️</span><span><b id="resetT">إعادة القسم من الأول</b><small>يمسح إجابات القسم المختار بس، ولازم تضغط مرتين</small></span></button>
+</section>
 </div>
 </div>
 <script>
@@ -93,18 +109,19 @@ function render(){
   for(const q of l){if(sec==='all'&&q.g!==g){g=q.g;f.append(el('h3',null,S.find(s=>s[0]===g)[1]))}f.append(card(q))}
   if(!l.length)f.append(el('p','empty','مفيش إجابات غلط في القسم ده.'));
   $('list').replaceChildren(f);
-  $('wrong').textContent=onlyWrong?'عرض كل الأسئلة':'راجع الغلط فقط';
-  arm=false;$('reset').textContent='إعادة القسم من الأول';stats()}
+  $('wrongT').textContent=onlyWrong?'عرض كل الأسئلة':'راجع الغلط فقط';
+  arm=false;$('resetT').textContent='إعادة القسم من الأول';stats()}
 $('sec').onchange=e=>{sec=e.target.value;save('ra-sec',sec);onlyWrong=false;render();scrollTo(0,0)};
 $('wrong').onclick=()=>{onlyWrong=!onlyWrong;render();scrollTo(0,0)};
 $('next').onclick=()=>{if(onlyWrong){onlyWrong=false;render()}const q=inSec().find(q=>done[id(q)]==null);if(q)$(id(q)).scrollIntoView({block:'center'})};
-$('reset').onclick=()=>{if(!arm){arm=true;$('reset').textContent='اضغط تاني للتأكيد';return}inSec().forEach(q=>delete done[id(q)]);save('ra-answers',done);onlyWrong=false;render();scrollTo(0,0)};
+$('reset').onclick=()=>{if(!arm){arm=true;$('resetT').textContent='اضغط تاني للتأكيد';return}inSec().forEach(q=>delete done[id(q)]);save('ra-answers',done);onlyWrong=false;render();scrollTo(0,0)};
 const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>R.dataset.theme?R.dataset.theme==='dark':mq.matches;
 const label=()=>$('theme').textContent=dark()?'☀️ فاتح':'🌙 غامق';
 const saved=load('ra-theme',null);if(saved)R.dataset.theme=saved;
 $('theme').onclick=()=>{R.dataset.theme=dark()?'light':'dark';save('ra-theme',R.dataset.theme);label()};
 label();render();
+$('jump').onclick=()=>$('tools').scrollIntoView();
 $('exp').onclick=()=>{const c='RA1:'+Q.map(q=>done[id(q)]??'-').join('');$('code').value=c;
   const no=()=>{$('code').select();$('msg').textContent='انسخ الكود اللي في المربع بنفسك.'};
   try{navigator.clipboard.writeText(c).then(()=>$('msg').textContent='الكود اتنسخ. احفظه في رسالة أو ملاحظة.',no)}catch(e){no()}};
