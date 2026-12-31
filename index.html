@@ -178,7 +178,7 @@ function home(){
     const l=Q.filter(q=>v==='all'||q.g===v),d=l.filter(q=>done[id(q)]!=null).length;
     const b=el('button','sc'+(v==='all'?' wide':'')),bar=el('span','bar'),i=el('i');i.style.width=d/l.length*100+'%';bar.append(i);
     b.append(el('b',null,n),el('small',null,d+' من '+l.length),bar);
-    b.onclick=()=>openQuiz(v);return b}))}
+    b.onclick=()=>{const n=d&&l.find(q=>done[id(q)]==null);openQuiz(v,false,n?id(n):null)};return b}))}
 function openQuiz(v,wrong,to){sec=v;save('ra-sec',v);$('sec').value=v;onlyWrong=!!wrong;target=to||null;location.hash='quiz'}
 function route(){
   const q=location.hash==='#quiz';$('home').hidden=q;$('quiz').hidden=!q;
