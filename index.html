@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بنك أسئلة البحث والتحليل</title>
+<title>Eng. Mohamed Rasmy | بنك أسئلة البحث والتحليل</title>
 <meta name="claude:search" content="صفحة مراجعة أسئلة اختيار من متعدد وصح وغلط لمادة Research and Analysis Skills. تختار الإجابة فتظهر صح أو غلط، مع حفظ التقدم ووضع فاتح وغامق.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
@@ -52,12 +52,34 @@ select{width:100%;margin-top:8px}
 header button{white-space:nowrap;padding:7px 9px;font-size:13px}header h1{font-size:20px;font-weight:800;color:var(--acc)}
 .q h2{font-weight:700;line-height:1.6}.o{font-weight:600}.why{line-height:1.8}
 .wrap{padding-bottom:84px}body{font-size:16.5px}
+.hero{margin-top:14px;padding:28px 18px;border-radius:22px;text-align:center;background:linear-gradient(135deg,#1f5c56,#3d7f6a);color:#fff}
+.ava{width:84px;height:84px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;background:#fffdf8;color:#1f5c56}
+.hero h1{font-size:27px;font-weight:800;margin:12px 0 2px;direction:ltr}.hero p{margin:4px 0;opacity:.95}
+.hero a{display:inline-block;margin-top:10px;padding:6px 16px;border:1px solid #ffffff80;border-radius:99px;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.homebar{display:flex;justify-content:flex-end;padding-top:10px}
+.go{width:100%;margin-top:10px;background:var(--acc);color:var(--onacc);border:0;font-weight:800;padding:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.sc{text-align:right;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.sc b{font-size:14px;line-height:1.5}.sc small{color:var(--mut)}.sc .bar{width:100%;margin:0;display:block}
+.sc.wide{grid-column:1/-1}
+header .top>.row{flex-wrap:wrap}header .top>.row>.row{gap:6px}header .by{font-size:12px}
 .empty{text-align:center;color:var(--mut);margin-top:40px}
 </style>
 </head>
 <body>
+<div id="home" class="wrap">
+<div class="homebar"><button id="theme2"></button></div>
+<section class="hero"><div class="ava" aria-hidden="true">MR</div><h1>Eng. Mohamed Rasmy</h1><p>طالب هندسة حاسبات</p><p>أهلًا بيك في صفحتي. هنا هتلاقي مراجعة مادة Research and Analysis Skills.</p><a href="https://github.com/MohamedAhmed507" target="_blank" rel="noopener">GitHub</a></section>
+<section class="panel"><h3>تقدمك</h3><div class="stats" id="hstats"></div><div class="bar"><i id="hbar"></i></div><button class="go" id="start"></button></section>
+<section class="panel"><h3>بنك الأسئلة</h3><p>اختار القسم اللي عايز تذاكره.</p><div class="grid" id="secs"></div></section>
+<section class="panel"><h3>أدوات</h3>
+<button class="tool" id="hwrong"><span class="ic" aria-hidden="true">❌</span><span><b>راجع غلطاتك</b><small id="hwn"></small></span></button>
+<button class="tool" id="hrestore"><span class="ic" aria-hidden="true">♻️</span><span><b>حفظ واسترجاع التقدم</b><small>انسخ كود التقدم أو رجّع تقدم قديم</small></span></button>
+</section>
+</div>
+<div id="quiz" hidden>
 <header><div class="top">
-<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">✦ Eng. Mohamed Rasmy</div></div><div class="row"><button id="jump">⚙️ الأدوات</button><button id="theme"></button></div></div>
+<div class="row"><div><h1>البحث والتحليل</h1><div class="by" dir="ltr">✦ Eng. Mohamed Rasmy</div></div><div class="row"><button id="back">🏠 الرئيسية</button><button id="jump">⚙️ الأدوات</button><button id="theme"></button></div></div>
 <select id="sec" aria-label="القسم"></select>
 <div class="stats" id="stats"></div><div class="bar"><i id="bar"></i></div>
 </div></header>
@@ -81,6 +103,7 @@ header button{white-space:nowrap;padding:7px 9px;font-size:13px}header h1{font-s
 </section>
 </div>
 <footer class="credit"><small>DEVELOPED BY</small><b>Eng. Mohamed Rasmy</b></footer>
+</div>
 </div>
 <button id="up" aria-label="اطلع لأول الصفحة" hidden>↑</button>
 <script>
@@ -127,7 +150,7 @@ $('next').onclick=()=>{if(onlyWrong){onlyWrong=false;render()}const q=inSec().fi
 $('reset').onclick=()=>{if(!arm){arm=true;$('resetT').textContent='اضغط تاني للتأكيد';return}inSec().forEach(q=>delete done[id(q)]);save('ra-answers',done);onlyWrong=false;render();scrollTo(0,0)};
 const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>R.dataset.theme?R.dataset.theme==='dark':mq.matches;
-const label=()=>$('theme').textContent=dark()?'☀️ فاتح':'🌙 غامق';
+const label=()=>$('theme').textContent=$('theme2').textContent=dark()?'☀️ فاتح':'🌙 غامق';
 const saved=load('ra-theme',null);if(saved)R.dataset.theme=saved;
 $('theme').onclick=()=>{R.dataset.theme=dark()?'light':'dark';save('ra-theme',R.dataset.theme);label()};
 label();render();
@@ -142,7 +165,32 @@ $('imp').onclick=()=>{const c=$('code').value.trim();
   Q.forEach((q,i)=>{const v=c[i+4];if(v!=='-')done[id(q)]=+v});save('ra-answers',done);render();$('msg').textContent='رجعنا تقدمك.'};
 try{navigator.storage.persist()}catch(e){}
 try{localStorage.setItem('ra-test','1')}catch(e){$('msg').textContent='المتصفح ده مش بيسمح بالحفظ، افتح الرابط من Safari أو Chrome.'}
-const last=load('ra-last',null);if(last&&done[last]!=null&&$(last)){history.scrollRestoration='manual';$(last).scrollIntoView({block:'center'})}
+history.scrollRestoration='manual';
+$('theme2').onclick=$('theme').onclick;
+let target=null;
+function home(){
+  const a=Q.filter(q=>done[id(q)]!=null),r=a.filter(q=>done[id(q)]===q.a).length,w=a.length-r;
+  $('hstats').innerHTML=`<span>حليت <b>${a.length}</b> من <b>${Q.length}</b></span><span style="color:var(--ok)">صح ${r}</span><span style="color:var(--no)">غلط ${w}</span>`;
+  $('hbar').style.width=a.length/Q.length*100+'%';
+  $('start').textContent=a.length?'كمّل من مكانك':'ابدأ الحل';
+  $('hwn').textContent=w?'عندك '+w+' إجابة غلط':'مفيش إجابات غلط لحد دلوقتي';
+  $('secs').replaceChildren(...S.map(([v,n])=>{
+    const l=Q.filter(q=>v==='all'||q.g===v),d=l.filter(q=>done[id(q)]!=null).length;
+    const b=el('button','sc'+(v==='all'?' wide':'')),bar=el('span','bar'),i=el('i');i.style.width=d/l.length*100+'%';bar.append(i);
+    b.append(el('b',null,n),el('small',null,d+' من '+l.length),bar);
+    b.onclick=()=>openQuiz(v);return b}))}
+function openQuiz(v,wrong,to){sec=v;save('ra-sec',v);$('sec').value=v;onlyWrong=!!wrong;target=to||null;location.hash='quiz'}
+function route(){
+  const q=location.hash==='#quiz';$('home').hidden=q;$('quiz').hidden=!q;
+  if(!q){home();scrollTo(0,0);return}
+  render();scrollTo(0,0);
+  if(target==='tools')$('tools').scrollIntoView();else if(target&&$(target))$(target).scrollIntoView({block:'center'});
+  target=null}
+$('start').onclick=()=>{const l=load('ra-last',null);openQuiz('all',false,l&&done[l]!=null?l:null)};
+$('hwrong').onclick=()=>openQuiz('all',true);
+$('hrestore').onclick=()=>openQuiz('all',false,'tools');
+$('back').onclick=()=>{location.hash=''};
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
